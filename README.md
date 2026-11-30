@@ -33,3 +33,7 @@ Keep route layouts and movement rules in `game.mjs` so the state machine is test
 ## Known limitations
 
 The game has six fixed routes. It does not save progress between reloads or offer online play. The current automated report measures the movement rules and route data.
+
+## Support development
+
+Support new releases and maintenance through GitHub Sponsors via [Jeremy Carter](https://github.com/sponsors/defcron) or [gptenv](https://github.com/sponsors/gptenv).

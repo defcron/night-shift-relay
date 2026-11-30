@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Shift Relay</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.mjs"></script>
+<main>
+  <header><span class="wordmark">NIGHT SHIFT RELAY</span><span id="mission"></span></header>
+  <section class="intro">
+    <h1 id="level-name"></h1>
+    <p>Collect every parcel and reach the depot before power runs out. Gates switch after each move or wait.</p>
+  </section>
+  <div class="stats">
+    <div><span>POWER</span><strong id="power"></strong></div>
+    <div><span>PARCELS</span><strong id="parcels"></strong></div>
+    <div><span>GATE OPEN</span><strong id="phase"></strong></div>
+  </div>
+  <div id="board" role="img" aria-label="Delivery map"></div>
+  <p id="status" role="status"></p>
+  <div class="toolbar">
+    <div class="controls" aria-label="Move and wait">
+      <button data-action="up" aria-label="Move up">↑</button><button data-action="left" aria-label="Move left">←</button><button data-action="wait">Wait</button><button data-action="right" aria-label="Move right">→</button><button data-action="down" aria-label="Move down">↓</button>
+    </div>
+    <div class="actions"><button id="reset">Restart</button><button id="advance" hidden>Next route</button></div>
+  </div>
+  <div class="legend"><span>◆ Parcel</span><span>⌂ Depot</span><span>Arrows to move · Space to wait</span></div>
+</main>
+</html>

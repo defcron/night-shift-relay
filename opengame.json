@@ -1,0 +1,11 @@
+{
+  "title": "Night Shift Relay",
+  "description": "Deliver parcels across six nighttime routes. Blue and amber gates alternate after each move, so plan where to spend your limited power, collect every parcel, and reach the depot.",
+  "genre": "puzzle-casual",
+  "kind": "game",
+  "controls": [
+    "keyboard",
+    "mouse"
+  ],
+  "players": "single"
+}

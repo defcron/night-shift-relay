@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { begin, cargoCount, levels, step } from './game.mjs';
+import { begin, cargoCount, describeRow, levels, step } from './game.mjs';
 
 const actions = ['up', 'right', 'down', 'left', 'wait'];
 
@@ -53,6 +53,14 @@ test('waiting changes the signal phase and permits the next move', () => {
   assert.equal(crossed.turns, 2);
 });
 
+test('a blue gate permits the initial move and blocks it after waiting', () => {
+  const level = { map: ['S+E'], budget: 6 };
+  const state = begin(level);
+  assert.equal(step(level, state, 'right').x, 1);
+  const waited = step(level, state, 'wait');
+  assert.equal(step(level, waited, 'right'), waited);
+});
+
 test('cargo is counted once and the exit requires all cargo', () => {
   const level = { map: ['SEA'], budget: 8 };
   assert.equal(cargoCount({ map: ['SE'] }), 0);
@@ -74,4 +82,12 @@ test('the final turn can win, and an exhausted route cannot move', () => {
   const lost = step(level, start, 'wait');
   assert.equal(lost.result, 'lost');
   assert.equal(step(level, lost, 'right'), lost);
+});
+
+test('map descriptions expose cart, walls, gate phase, depot and uncollected cargo', () => {
+  const level = { map: ['SA#+-E'], budget: 8 };
+  const start = begin(level);
+  assert.equal(describeRow(level, start, 0), 'cart on start, parcel A, wall, open blue gate, closed amber gate, depot');
+  const next = step(level, start, 'right');
+  assert.equal(describeRow(level, next, 0), 'start, cart on clear, wall, closed blue gate, open amber gate, depot');
 });

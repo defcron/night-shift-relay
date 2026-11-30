@@ -1,7 +1,8 @@
-import { begin, cargoCount, levels, step } from './game.mjs';
+import { begin, cargoCount, describeRow, levels, step } from './game.mjs';
 
 const read = (id) => document.getElementById(id);
 const board = read('board');
+const mapText = read('map-text');
 const advance = read('advance');
 const status = read('status');
 const moveKeys = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left', ' ': 'wait' };
@@ -24,6 +25,10 @@ function render(message = '') {
     tile.className = 'tile';
     tile.setAttribute('aria-hidden', 'true');
     if (cell === '#') tile.classList.add('wall');
+    if (cell === 'S') {
+      tile.classList.add('start');
+      tile.textContent = 'S';
+    }
     if (cell === '+' || cell === '-') {
       const blue = cell === '+';
       tile.classList.add('gate', blue ? 'blue' : 'amber');
@@ -41,6 +46,11 @@ function render(message = '') {
     }
     return tile;
   })));
+  mapText.replaceChildren(...level.map.map((_, rowIndex) => {
+    const row = document.createElement('li');
+    row.textContent = describeRow(level, state, rowIndex);
+    return row;
+  }));
   const complete = route === levels.length - 1;
   const won = complete ? 'All six routes delivered.' : 'Delivery complete.';
   status.textContent = state.result === 'won' ? won
@@ -68,7 +78,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
 });
 document.addEventListener('keydown', (event) => {
   if (!Object.hasOwn(moveKeys, event.key) ||
-      (event.key === ' ' && event.target instanceof HTMLButtonElement)) return;
+      (event.key === ' ' && event.target instanceof Element && event.target.closest('button, summary'))) return;
   event.preventDefault();
   act(moveKeys[event.key]);
 });

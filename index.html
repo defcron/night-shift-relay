@@ -17,6 +17,10 @@
     <div><span>GATE OPEN</span><strong id="phase"></strong></div>
   </div>
   <div id="board" role="img" aria-label="Delivery map"></div>
+  <details>
+    <summary>Read the map by row</summary>
+    <ol id="map-text"></ol>
+  </details>
   <p id="status" role="status"></p>
   <div class="toolbar">
     <div class="controls" aria-label="Move and wait">
@@ -24,6 +28,6 @@
     </div>
     <div class="actions"><button id="reset">Restart</button><button id="advance" hidden>Next route</button></div>
   </div>
-  <div class="legend"><span>◆ Parcel</span><span>⌂ Depot</span><span>Arrows to move · Space to wait</span></div>
+  <div class="legend"><span>S Start</span><span>◆ Parcel</span><span>⌂ Depot</span><span>Arrows to move · Space waits when no control has focus</span></div>
 </main>
 </html>

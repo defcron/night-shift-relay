@@ -18,6 +18,21 @@ export function cargoCount(level) {
   return level.map.join('').match(/[ABCDF]/g)?.length ?? 0;
 }
 
+export function describeRow(level, state, rowIndex) {
+  const labels = {
+    '#': 'wall',
+    '+': state.turns % 2 === 0 ? 'open blue gate' : 'closed blue gate',
+    '-': state.turns % 2 === 0 ? 'closed amber gate' : 'open amber gate',
+    E: 'depot',
+    S: 'start',
+  };
+  return [...level.map[rowIndex]].map((cell, column) => {
+    const cargo = /[ABCDF]/.test(cell) && !state.picked.includes(cell);
+    const tile = cargo ? `parcel ${cell}` : (labels[cell] ?? 'clear');
+    return column === state.x && rowIndex === state.y ? `cart on ${tile}` : tile;
+  }).join(', ');
+}
+
 export function step(level, state, action) {
   if (state.result !== 'playing' || !Object.hasOwn(directions, action)) return state;
   const [dx, dy] = directions[action];

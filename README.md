@@ -6,17 +6,21 @@ Night Shift Relay is a browser puzzle about collecting every parcel and reaching
 
 From this directory, run `python3 -m http.server 8768 --bind 127.0.0.1` and open `http://127.0.0.1:8768/`. The game uses static HTML, CSS, and JavaScript. It needs no installation, login, or external API.
 
-Use the arrow keys or the on-screen buttons to move. Press Space or select Wait to advance the signal phase. Collect each marked parcel and exit within the displayed budget. Blocked moves consume no turn.
+Use the arrow keys or the on-screen buttons to move. Select Wait or press Space with no control focused to advance the signal phase. Collect each marked parcel and exit within the displayed budget. Blocked moves consume no turn. Expand **Read the map by row** for a text description of each tile and the current gate state.
+
+Run `python3 package_game.py dist` to build a standalone HTML file and a static game ZIP. Open the standalone file directly in a desktop browser.
 
 ## Test and measure coverage
 
-With Node.js 24, run:
+Run the following command with Node.js 24.
 
 ```sh
 node --test --experimental-test-coverage --test-coverage-include=game.mjs game.test.mjs
 ```
 
 The tests search the legal move space for a winning path through each of the six routes. They also check blocked moves, signal timing, parcel deduplication, the final-turn win, and the loss state. See the [rules coverage report](COVERAGE.md).
+
+Read the [independent QA findings](INDEPENDENT-QA.md) for browser checks and fixes.
 
 ## Product requirements
 

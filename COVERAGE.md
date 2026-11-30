@@ -1,6 +1,6 @@
 # Rules module coverage
 
-Measured November 30, 2026 with Node.js v24.16.0. All ten tests passed.
+Measured November 30, 2026 with Node.js v24.16.0. All twelve tests passed.
 
 | File | Lines | Branches | Functions |
 | --- | ---: | ---: | ---: |

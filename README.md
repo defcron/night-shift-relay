@@ -16,7 +16,7 @@ With Node.js 24, run:
 node --test --experimental-test-coverage --test-coverage-include=game.mjs game.test.mjs
 ```
 
-The tests search the legal move space for a winning path through each of the six routes. They also check blocked moves, signal timing, parcel deduplication, the final-turn win, and the loss state. The current report covers the rules module. Browser rendering and input handlers are outside the coverage measurement.
+The tests search the legal move space for a winning path through each of the six routes. They also check blocked moves, signal timing, parcel deduplication, the final-turn win, and the loss state. See the [rules coverage report](COVERAGE.md).
 
 ## Product requirements
 

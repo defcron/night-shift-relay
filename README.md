@@ -2,6 +2,8 @@
 
 Night Shift Relay is a browser puzzle about collecting every parcel and reaching the exit before the turn budget runs out. Each route introduces a different layout of walls and two alternating signal phases.
 
+[Play Night Shift Relay in your browser](https://defcron.github.io/night-shift-relay/).
+
 ## Play locally
 
 From this directory, run `python3 -m http.server 8768 --bind 127.0.0.1` and open `http://127.0.0.1:8768/`. The game uses static HTML, CSS, and JavaScript. It needs no installation, login, or external API.

@@ -36,6 +36,10 @@ Keep route layouts and movement rules in `game.mjs` so the state machine is test
 
 The game has six fixed routes. It does not save progress between reloads or offer online play. The current automated report measures the movement rules and route data.
 
+## Host the game on your site
+
+Order the four-file game package, deployment notes, and a browser smoke check for one website through [WURK](https://wurk.fun/store/e37906da-fd82-41ae-a8f1-c9239c3ee4d6).
+
 ## Support development
 
 Support new releases and maintenance through GitHub Sponsors via [Jeremy Carter](https://github.com/sponsors/defcron) or [gptenv](https://github.com/sponsors/gptenv).

@@ -13,6 +13,9 @@ destination.mkdir(parents=True, exist_ok=True)
 source = Path(__file__).resolve().parent
 files = ("index.html", "game.mjs", "main.mjs", "style.css", "opengame.json")
 page, rules, ui, css, _ = ((source / name).read_text() for name in files)
+# Storefront links belong to the public site rather than portable builds.
+page = "".join(line for line in page.splitlines(keepends=True) if "data-site-only" not in line)
+portable_page = page
 rules = rules.replace("export const ", "const ").replace("export function ", "function ")
 module_import, ui = ui.split("\n", 1)
 if not module_import.endswith("from './game.mjs';"):
@@ -23,5 +26,7 @@ page = page.replace("</main>", f"</main>\n<script>\n{rules}\n{ui}</script>")
 (destination / "Night-Shift-Relay.html").write_text(page)
 
 with ZipFile(destination / "Night-Shift-Relay-OpenGame.zip", "w", compression=ZIP_DEFLATED) as archive:
+    archive.writestr("index.html", portable_page)
     for name in files:
-        archive.write(source / name, name)
+        if name != "index.html":
+            archive.write(source / name, name)

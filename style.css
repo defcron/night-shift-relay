@@ -32,4 +32,7 @@ button{border:1px solid #495b86;background:#232f51;color:var(--ink);min-height:4
 button:hover{background:#354871}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button:disabled{opacity:.47;cursor:default}
 #advance{background:#c4deff;color:#0d1b35}
 .legend{margin-top:15px;justify-content:flex-start}
+footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:18px;padding-top:10px;border-top:1px solid #435074;color:var(--muted);font-size:.8rem}
+footer a{display:inline-block;padding:4px 0;color:var(--blue);text-underline-offset:3px}
+footer a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:380px){main{padding-top:16px}.stats div{padding:7px}.legend{gap:7px}}

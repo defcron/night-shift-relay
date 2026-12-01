@@ -48,7 +48,7 @@ The [community page](https://defcron.github.io/night-shift-relay/community/) sha
 
 ## Host the game on your site
 
-Order the four-file game package, deployment notes, and a browser smoke check for one website through [WURK](https://wurk.fun/store/e37906da-fd82-41ae-a8f1-c9239c3ee4d6).
+Order the four-file game package, deployment notes, and a browser smoke check for one website through [WURK](https://wurk.fun/store/e37906da-fd82-41ae-a8f1-c9239c3ee4d6). The buyer price is US$1,000 including WURK’s fee, payable in USDC at checkout. For direct licensing inquiries, email [Jeremy Carter](mailto:jeremy@jeremycarter.ca?subject=Night%20Shift%20Relay%20site%20license).
 
 ## Support development
 

@@ -2,7 +2,7 @@
 
 Night Shift Relay is a browser puzzle about collecting every parcel and reaching the exit before the turn budget runs out. Each route introduces a different layout of walls and two alternating signal phases.
 
-[Play Night Shift Relay in your browser](https://defcron.github.io/night-shift-relay/).
+[Play Night Shift Relay in your browser](https://defcron.github.io/night-shift-relay/) or [watch a 21-second gameplay demo](https://github.com/defcron/night-shift-relay/releases/download/v0.1.1/Night-Shift-Relay-Gameplay.mp4).
 
 ## Play locally
 

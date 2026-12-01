@@ -38,6 +38,10 @@ Keep route layouts and movement rules in `game.mjs` so the state machine is test
 
 The game has six fixed routes. It does not save progress between reloads or offer online play. The current automated report measures the movement rules and route data.
 
+## Offline edition
+
+[Buy the offline edition](https://shieldz.cash/unlock/2APBKGCwMDKI0mnggv2E) for US$4.99 in crypto. The ZIP includes a standalone HTML copy of all six routes and an offline guide with maps, hints, and verified shortest solutions. Extract it and open the HTML file in your browser. You can also play the same six routes for free in the browser.
+
 ## Host the game on your site
 
 Order the four-file game package, deployment notes, and a browser smoke check for one website through [WURK](https://wurk.fun/store/e37906da-fd82-41ae-a8f1-c9239c3ee4d6).

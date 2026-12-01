@@ -5,6 +5,8 @@ const board = read('board');
 const mapText = read('map-text');
 const advance = read('advance');
 const status = read('status');
+const mute = read('mute');
+let audio;
 const moveKeys = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left', ' ': 'wait' };
 let route = 0;
 let state = begin(levels[route]);
@@ -63,12 +65,35 @@ function render(message = '') {
   });
 }
 
+function playMoveSound(previous, next) {
+  if (!mute || mute.getAttribute('aria-pressed') === 'true' ||
+      !window.AudioContext || previous === next) return;
+  audio ??= new AudioContext();
+  audio.resume().then(() => {
+    const start = audio.currentTime;
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    oscillator.frequency.value = next.result === 'won' ? 740
+      : next.picked.length > previous.picked.length ? 550 : 330;
+    volume.gain.setValueAtTime(0.055, start);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.13);
+    oscillator.connect(volume).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.13);
+  }).catch(() => {});
+}
+
+mute?.addEventListener('click', () => {
+  mute.setAttribute('aria-pressed', String(mute.getAttribute('aria-pressed') === 'false'));
+});
+
 function act(action) {
   if (state.result !== 'playing') return;
   const next = step(levels[route], state, action);
   const message = next === state ? 'That route is blocked. Check the gate phase.'
     : next.picked !== state.picked ? 'Parcel collected.'
     : 'Cart ready.';
+  playMoveSound(state, next);
   state = next;
   render(message);
 }

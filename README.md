@@ -38,6 +38,10 @@ Keep route layouts and movement rules in `game.mjs` so the state machine is test
 
 The game has six fixed routes. It does not save progress between reloads or offer online play. The current automated report measures the movement rules and route data.
 
+## Community play page
+
+The [community page](https://defcron.github.io/night-shift-relay/community/) shares the same six routes, with optional sound cues. The page opens directly into the first route and contains no ads, sponsor links, checkout links, or account form.
+
 ## Offline edition
 
 [Buy the offline edition](https://shieldz.cash/unlock/2APBKGCwMDKI0mnggv2E) for US$4.99 in crypto. The ZIP includes a standalone HTML copy of all six routes and an offline guide with maps, hints, and verified shortest solutions. Extract it and open the HTML file in your browser. You can also play the same six routes for free in the browser.

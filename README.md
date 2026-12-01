@@ -4,6 +4,8 @@ Night Shift Relay is a browser puzzle about collecting every parcel and reaching
 
 [Play Night Shift Relay in your browser](https://defcron.github.io/night-shift-relay/) or [watch a 21-second gameplay demo](https://github.com/defcron/night-shift-relay/releases/download/v0.1.1/Night-Shift-Relay-Gameplay.mp4).
 
+Build the GamePix submission with `python3 package_gamepix.py ./output`. This ZIP loads GamePix SDK v3 before the game, reports readiness and first play, pauses input for ads, and requests an interstitial when advancing after routes two and four. The game continues when an ad is unavailable. Choose the `vibe-coded` tag when submitting. [GamePix SDK guide](https://partners.gamepix.com/sdk/doc/javascript)
+
 ## Play locally
 
 From this directory, run `python3 -m http.server 8768 --bind 127.0.0.1` and open `http://127.0.0.1:8768/`. The game uses static HTML, CSS, and JavaScript. It needs no installation, login, or external API.
